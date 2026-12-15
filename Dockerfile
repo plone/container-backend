@@ -3,7 +3,7 @@ FROM python:3.8-slim-bookworm as base
 FROM base as builder
 
 ENV PIP_PARAMS=""
-ENV PIP_VERSION=23.2
+ENV PIP_VERSION=24.0
 
 ENV PLONE_VERSION=5.2.14
 ENV PLONE_VOLTO="plone.volto==3.1.0a4"
@@ -28,7 +28,7 @@ RUN pip wheel Paste Plone ${PLONE_VOLTO} ${EXTRA_PACKAGES} -c https://dist.plone
 FROM base
 
 ENV PIP_PARAMS=""
-ENV PIP_VERSION=23.2
+ENV PIP_VERSION=24.0
 
 LABEL maintainer="Plone Community <dev@plone.org>" \
       org.label-schema.name="plone-backend" \
