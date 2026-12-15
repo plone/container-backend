@@ -1,3 +1,9 @@
+## 6.2.4 (2026-12-15)
+
+### Bugfix
+
+- Upgrade to Plone 6.2.4 security release. @ericof 
+
 ## 6.2.2.1 (2026-10-22)
 
 ### Feature
