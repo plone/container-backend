@@ -13,7 +13,7 @@ ENV IMAGE_VERSION=5.2.14.1
 ENV PLONE_VOLTO="plone.volto==3.1.0a4"
 ENV EXTRA_PACKAGES="relstorage==3.4.5 psycopg2==2.9.3 python-ldap==3.4.0"
 # Security hotfix add-on installed on top of the release constraints.
-ENV HOTFIX_PACKAGES="Products.PloneHotfix20210518==1.6"
+ENV HOTFIX_PACKAGES="Products.PloneHotfix20261215==1.0"
 
 RUN mkdir /wheelhouse && printf 'wheel==0.38.4\nsetuptools==65.7.0\n' > /build-constraints.txt
 # Build isolation must use the wheel/setuptools pins of the Plone constraints:
