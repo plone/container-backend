@@ -61,7 +61,6 @@ jobs:
             type=pep440,pattern={{version}}, value=${{ inputs.plone-version }}
             type=pep440,pattern={{major}}.{{minor}}.{{patch}}, value=${{ inputs.plone-version }}
             type=pep440,pattern={{major}}.{{minor}}, value=${{ inputs.plone-version }}
-            type=pep440,pattern={{major}}, value=${{ inputs.plone-version }}
             type=sha
             type=raw,value=latest,enable=${{ inputs.is-latest }}
             type=raw,value=${{ inputs.plone-version }}
