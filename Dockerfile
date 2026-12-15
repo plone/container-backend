@@ -6,8 +6,14 @@ ENV PIP_PARAMS=""
 ENV PIP_VERSION=24.0
 
 ENV PLONE_VERSION=5.2.14
+# The image version, which names the release tag. A hotfix build adds a
+# fourth part (5.2.14.1) and keeps PLONE_VERSION, which picks the
+# constraints, at the release it patches.
+ENV IMAGE_VERSION=5.2.14.1
 ENV PLONE_VOLTO="plone.volto==3.1.0a4"
 ENV EXTRA_PACKAGES="relstorage==3.4.5 psycopg2==2.9.3 python-ldap==3.4.0"
+# Security hotfix add-on installed on top of the release constraints.
+ENV HOTFIX_PACKAGES="Products.PloneHotfix20210518==1.6"
 
 RUN mkdir /wheelhouse && printf 'wheel==0.38.4\nsetuptools==65.7.0\n' > /build-constraints.txt
 # Build isolation must use the wheel/setuptools pins of the Plone constraints:
@@ -23,7 +29,7 @@ RUN <<EOT
     rm -rf /var/lib/apt/lists/* /usr/share/doc
 EOT
 
-RUN pip wheel Paste Plone ${PLONE_VOLTO} ${EXTRA_PACKAGES} -c https://dist.plone.org/release/$PLONE_VERSION/constraints.txt  ${PIP_PARAMS} --wheel-dir=/wheelhouse
+RUN pip wheel Paste Plone ${PLONE_VOLTO} ${EXTRA_PACKAGES} ${HOTFIX_PACKAGES} -c https://dist.plone.org/release/$PLONE_VERSION/constraints.txt  ${PIP_PARAMS} --wheel-dir=/wheelhouse
 
 FROM base
 
