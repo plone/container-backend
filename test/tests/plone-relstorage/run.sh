@@ -13,6 +13,13 @@ zname="relstorage-container-$RANDOM-$RANDOM"
 zpull="$(docker pull postgres:9-alpine)"
 zid="$(docker run -d --name "$zname" -e POSTGRES_USER=plone -e POSTGRES_PASSWORD=plone -e POSTGRES_DB=plone postgres:9-alpine)"
 
+# Wait until Postgres accepts TCP connections: the image starts a temporary
+# server first, and Plone exits if it starts before the real one is up.
+for _ in $(seq 1 60); do
+	docker exec "$zname" pg_isready -h 127.0.0.1 -U plone > /dev/null 2>&1 && break
+	sleep 1
+done
+
 # Start Plone as RelStorage Client
 pname="plone-container-$RANDOM-$RANDOM"
 pid="$(docker run -d --name "$pname" --link=$zname:db -e RELSTORAGE_DSN="dbname='plone' user='plone' host='db' password='plone'" "$image")"
