@@ -1,3 +1,9 @@
+## 6.1.7.1 (2026-12-23)
+
+### Bugfix
+
+- Upgrade to Plone 6.1.7.1. @mauritsvanrees 
+
 ## 6.1.7 (2026-12-15)
 
 ### Feature
