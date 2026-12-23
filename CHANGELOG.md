@@ -1,3 +1,9 @@
+## 6.0.17.1 (2026-12-23)
+
+### Bugfix
+
+- Upgrade to Plone 6.0.17.1 security release. @mauritsvanrees 
+
 ## 6.0.17 (2026-12-15)
 
 ### Feature
